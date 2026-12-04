@@ -7,7 +7,6 @@ package controller;
 import adapter.Log4jAdapter;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Connection;
-import java.time.LocalDate;
 import java.time.LocalTime;
 import java.util.Collections;
 import java.util.Enumeration;
@@ -15,7 +14,6 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.concurrent.CountDownLatch;
 import javafx.application.Platform;
-import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.scene.layout.GridPane;
@@ -135,7 +133,7 @@ public class WorkItemViewControllerTest {
                 languageService, connection, undoService, propertiesService
         );
         ComboBox<User> dummyUserCombo = new ComboBox<>();
-        User dummyUser = new User(1L, null, null, null, "John", "Doe", "jdoe", "pwd", 25L);
+        User dummyUser = new User(1L, null, null, null, "John", "Doe", "jdoe", "pwd", 25L, 12.34F);
         dummyUserCombo.getItems().add(dummyUser);
         dummyUserCombo.getSelectionModel().select(dummyUser);
         reflectionHelper.setField(workRecordViewControllerStub, "selectedUserComboBox", dummyUserCombo);

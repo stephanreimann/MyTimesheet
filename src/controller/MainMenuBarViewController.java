@@ -150,7 +150,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
     @FXML private Menu importMenu;
     @FXML private MenuItem importReferencedataMenuItem;
     @FXML private MenuItem importWorkrecordsMenuItem;
-    @FXML private MenuItem startWithANewYear;
+    @FXML private MenuItem startWithANewYearMenuItem;
     @FXML private MenuItem exitMenuItem;
     @FXML private Menu editMenu;
     @FXML private MenuItem undoMenuItem;
@@ -609,7 +609,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
         importMenu.setText(rb.getString(importResourceKey));
         importReferencedataMenuItem.setText(rb.getString(importReferenceDataResourceKey));
         importWorkrecordsMenuItem.setText(rb.getString(importWorkrecordsResourceKey));
-        startWithANewYear.setText(rb.getString(startWithANewYearResourceKey));
+        startWithANewYearMenuItem.setText(rb.getString(startWithANewYearResourceKey));
                 
         editMenu.setText(rb.getString(editResourceKey));
         undoMenuItem.setText(rb.getString(undoResourceKey));

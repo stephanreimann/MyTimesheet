@@ -46,9 +46,10 @@ public class UserTest {
         String login = "stephan";
         String password = "password";
         Long vacationLeft = 30L;
+        Float overallovertime = 12.34F;
         
         //Act
-        User user = new User(userId, role, addresse, contract, firstName, lastName, login, password, vacationLeft);
+        User user = new User(userId, role, addresse, contract, firstName, lastName, login, password, vacationLeft, overallovertime);
         
         //Assert
         Assert.assertNotNull(user);
@@ -74,7 +75,8 @@ public class UserTest {
         String login = "stephan";
         String password = "password";
         Long vacationLeft = 30L;
-        User user = new User(userId, role, addresse, contract, firstName, lastName, login, password, vacationLeft);
+        Float overallovertime = 12.34F;
+        User user = new User(userId, role, addresse, contract, firstName, lastName, login, password, vacationLeft, overallovertime);
         
         //Act
         User copiedUser = new User(user);
@@ -98,7 +100,7 @@ public class UserTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
 
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
 
         //Act
         Integer hashCode_FirstCall = user.hashCode();
@@ -115,8 +117,8 @@ public class UserTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
 
-        User user1 = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
-        User user2 = new User(2L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user1 = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user2 = new User(2L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
 
         //Act
         Integer hashCode1 = user1.hashCode();
@@ -134,9 +136,9 @@ public class UserTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
 
-        User user1 = new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user1 = new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         
-        User user2 = new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user2 = new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         
         //Act
         boolean result = user1.equals(user2);
@@ -157,50 +159,56 @@ public class UserTest {
         List<Pair<User, User>> pairList = new ArrayList<>(); 
         pairList.add(
             new Pair(
-                new User(userId, null, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L)
+                new User(userId, null, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, null, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L)
+                new User(userId, role, null, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, addresse, null, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L)
+                new User(userId, role, addresse, null, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L)
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Gabi", "Reimann", "stephan", "password", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Stephan", "Golibrzuch", "stephan", "password", 30L)
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Stephan", "Golibrzuch", "stephan", "password", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "gabi", "password", 30L)
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "gabi", "password", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "xxxx", 30L)
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "xxxx", 30L, 12.34F)
             )
         );
         pairList.add(
             new Pair(
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L),
-                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 0L)
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 0L, 12.34F)
+            )
+        );
+        pairList.add(
+            new Pair(
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
+                new User(userId, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 56.78F)
             )
         );
         
@@ -225,13 +233,13 @@ public class UserTest {
 
         String expectedPrintResult = "Reimann";
         
-        User user = new User(1l, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1l, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         
         //Act
         String printResult = user.toString();
         
         //Assert
-        Assert.assertEquals(expectedPrintResult.toString(), printResult);   
+        Assert.assertEquals(expectedPrintResult, printResult);   
     }
     
 }

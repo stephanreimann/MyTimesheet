@@ -47,6 +47,8 @@ public class MainToolBarViewControllerTest {
     private MenuItem languageIT;
     private Button workItemButton;
     private Tooltip workItemTooltip;
+    private Button workItemSearchButton;
+    private Tooltip workItemSearchTooltip;
 
     @BeforeClass
     public static void initJfx() throws InterruptedException {
@@ -92,6 +94,9 @@ public class MainToolBarViewControllerTest {
 
         workItemButton = new Button();
         workItemTooltip = new Tooltip();
+
+        workItemSearchButton = new Button();
+        workItemSearchTooltip = new Tooltip();
     }
 
     private MenuItem createMenuItem(String id) {
@@ -113,6 +118,8 @@ public class MainToolBarViewControllerTest {
         reflectionHelper.setField(controller, "languageIT", languageIT);
         reflectionHelper.setField(controller, "workItemButton", workItemButton);
         reflectionHelper.setField(controller, "workItemTooltip", workItemTooltip);
+        reflectionHelper.setField(controller, "workItemSearchButton", workItemSearchButton);
+        reflectionHelper.setField(controller, "workItemSearchTooltip", workItemSearchTooltip);
     }
 
     // --- Constructor & Validation Tests ---
@@ -157,6 +164,7 @@ public class MainToolBarViewControllerTest {
         assertEquals("Wiederholen", redoButton.getText());
         assertEquals("Wiederholen", redoTooltip.getText());
         assertEquals("Arbeitselement", workItemTooltip.getText());
+        assertEquals("Detailsuche", workItemSearchTooltip.getText());
 
         assertTrue(languageDE.isDisable());
         assertFalse(languageEN.isDisable());

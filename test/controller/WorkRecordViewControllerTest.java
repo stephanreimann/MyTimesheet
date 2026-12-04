@@ -15,7 +15,6 @@ import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.concurrent.CountDownLatch;
 import javafx.application.Platform;
-import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.scene.control.*;
 import javafx.stage.Stage;
@@ -130,7 +129,7 @@ public class WorkRecordViewControllerTest {
                 Role role = new Role(1L, "Admin", "Admin Role");
                 Address address = new Address(1L, "Street", 1L, "", 0L, "", "", "", 1L, "");
                 Contract contract = new Contract(1L, "Std", 8L, 10L, 30L, "31.12.", LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN);
-                User dummyUser = new User(1L, role, address, contract, "John", "Doe", "jdoe", "pwd", 25L);
+                User dummyUser = new User(1L, role, address, contract, "John", "Doe", "jdoe", "pwd", 25L, 12.34F);
                 selectedUserComboBox.getItems().add(dummyUser);
                 selectedUserComboBox.getSelectionModel().select(dummyUser);
 

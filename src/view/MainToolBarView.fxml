@@ -115,7 +115,7 @@
             </ImageView>
          </graphic>
          <tooltip>
-            <Tooltip fx:id="workItemSearchTooltip" text="Empty Tooltip" />
+            <Tooltip fx:id="workItemSearchTooltip" />
          </tooltip>
       </Button>
     </items>

@@ -42,7 +42,7 @@ public class WorkrecordTest {
         Role role = new Role(1L, "Admin", "The Administrator role has access to all application features");
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         Project project = new Project(1L, "TestProject", "AAAA.BBBB.CCCC.DDDD", "TRUE", "TRUE", "TRUE", "TestDescription");
         LocalDate date = LocalDate.now();
         LocalTime starttime = LocalTime.now();
@@ -79,7 +79,7 @@ public class WorkrecordTest {
         Role role = new Role(1L, "Admin", "The Administrator role has access to all application features");
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         Project project = new Project(1L, "TestProject", "AAAA.BBBB.CCCC.DDDD", "TRUE", "TRUE", "TRUE", "TestDescription");
         LocalDate date = LocalDate.now();
         LocalTime starttime = LocalTime.now();
@@ -106,7 +106,7 @@ public class WorkrecordTest {
         Role role = new Role(1L, "Admin", "The Administrator role has access to all application features");
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         Project project = new Project(1L, "TestProject", "AAAA.BBBB.CCCC.DDDD", "TRUE", "TRUE", "TRUE", "TestDescription");
         LocalDate date = LocalDate.now();
         LocalTime starttime = LocalTime.now();
@@ -134,7 +134,7 @@ public class WorkrecordTest {
         Role role = new Role(1L, "Admin", "The Administrator role has access to all application features");
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
         Project project = new Project(1L, "TestProject", "AAAA.BBBB.CCCC.DDDD", "TRUE", "TRUE", "TRUE", "TestDescription");
         LocalDate date = LocalDate.now();
         LocalTime starttime = LocalTime.now();
@@ -166,7 +166,7 @@ public class WorkrecordTest {
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L, 30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         Project project = new Project(1L, "TestProject", "AAAA.BBBB.CCCC.DDDD", "TRUE", "TRUE", "TRUE", "TestDescription");
         Worklocation worklocation = new Worklocation(1L, "Homeoffice", "Worklocation is Homeoffice");
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
 
         List<Pair<Workrecord, Workrecord>> pairList = new ArrayList<>(); 
         pairList.add(
@@ -271,7 +271,7 @@ public class WorkrecordTest {
         Workrecord workrecord = new Workrecord(1L, 
                         new User(1L, new Role(1L, "Admin", "The Administrator role has access to all application features"), 
                                 new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland"), 
-                                new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0)), "Stephan", "Reimann", "stephan", "password", 30L),
+                                new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0)), "Stephan", "Reimann", "stephan", "password", 30L, 12.34F),
                         new Project(1L, "TestProject", "AAAA.BBBB.CCCC.DDDD", "TRUE", "TRUE", "TRUE", "TestDescription"), 
                         dateNow, 
                         timeNow, 

@@ -127,7 +127,7 @@ public class WorkRecordDetailsViewControllerTest {
         );
         ComboBox<User> dummyUserCombo = new ComboBox<>();
         Contract dummyContract = new Contract(1L, "Std", 8L, 10L, 30L, "31.12.", LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN);
-        User dummyUser = new User(1L, null, null, dummyContract, "John", "Doe", "jdoe", "pwd", 25L);
+        User dummyUser = new User(1L, null, null, dummyContract, "John", "Doe", "jdoe", "pwd", 25L, 12.34F);
         dummyUserCombo.getItems().add(dummyUser);
         dummyUserCombo.getSelectionModel().select(dummyUser);
         reflectionHelper.setField(workRecordViewControllerStub, "selectedUserComboBox", dummyUserCombo);

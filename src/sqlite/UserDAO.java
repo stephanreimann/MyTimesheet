@@ -31,7 +31,7 @@ public class UserDAO {
     private StringBuilder getBaseSelectStatement() {
         StringBuilder statement = new StringBuilder();
         statement.append("SELECT ");
-        statement.append("u.id AS u_id, u.roleid AS u_roleid, u.addressid AS u_addressid, u.contractid AS u_contractid, u.firstname AS u_firstname, u.lastname AS u_lastname, u.login AS u_login, u.password AS u_password, u.vacationleft AS u_vacationleft, ");
+        statement.append("u.id AS u_id, u.roleid AS u_roleid, u.addressid AS u_addressid, u.contractid AS u_contractid, u.firstname AS u_firstname, u.lastname AS u_lastname, u.login AS u_login, u.password AS u_password, u.vacationleft AS u_vacationleft, u.overallovertime AS u_overallovertime, ");
         statement.append("r.id AS r_id, r.name AS r_name, r.Description AS r_Description, ");
         statement.append("a.id AS a_id, a.streetname AS a_streetname, a.housenumber AS a_housenumber, a.unitname AS a_unitname, a.unitnumber AS a_unitnumber, a.unitLocation AS a_unitLocation, a.city As a_city, a.state AS a_state, a.zipcode AS a_zipcode, a.country AS a_country, ");
         statement.append("c.id AS c_id, c.name AS c_name, c.workhours AS c_workhours, c.maxworkhours AS c_maxworkhours, c.vacationdays AS c_vacationdays, c.vacationreconciliationdate AS c_vacationreconciliationdate, c.breakfastofftimeend AS c_breakfastofftimeend, c.breakfastofftimestart AS c_breakfastofftimestart, c.lunchofftimeend AS c_lunchofftimeend, c.lunchofftimestart AS c_lunchofftimestart, c.earliestworktimestart AS c_earliestworktimestart, c.latestworktimeend AS c_latestworktimeend ");
@@ -115,6 +115,7 @@ public class UserDAO {
         user.setLogin(resultSet.getString("u_login"));
         user.setPassword(resultSet.getString("u_password"));
         user.setVacationleft(resultSet.getLong("u_vacationleft"));
+        user.setOverallovertime(resultSet.getFloat("u_overallovertime"));
         
         return user;
     }
@@ -123,8 +124,8 @@ public class UserDAO {
         if(user == null) throw new NullPointerException("user");
 
         StringBuilder statement = new StringBuilder();
-        statement.append("INSERT INTO user (id, roleId, addressid, contractid, firstname, lastname, login, password, vacationleft) ");
-        statement.append("VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
+        statement.append("INSERT INTO user (id, roleId, addressid, contractid, firstname, lastname, login, password, vacationleft, overallovertime) ");
+        statement.append("VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         
         PreparedStatement dbStatement = connection.prepareStatement(statement.toString());
         dbStatement.setLong(1, user.getId());
@@ -136,6 +137,7 @@ public class UserDAO {
         dbStatement.setString(7, user.getLogin());
         dbStatement.setString(8, user.getPassword());
         dbStatement.setLong(9, user.getVacationleft());
+        dbStatement.setFloat(10, user.getOverallovertime());
 
         return (dbStatement.executeUpdate() > 0);
     }
@@ -151,7 +153,7 @@ public class UserDAO {
         
         StringBuilder statement = new StringBuilder();
         statement.append("UPDATE user ");
-        statement.append("SET id = ?, roleId = ?, addressid = ?, contractid = ?, firstname = ?, lastname = ?, login = ?, password = ?, vacationleft = ? ");
+        statement.append("SET id = ?, roleId = ?, addressid = ?, contractid = ?, firstname = ?, lastname = ?, login = ?, password = ?, vacationleft = ?, overallovertime = ? ");
         statement.append("WHERE id = ?;");
         
         PreparedStatement dbStatement = connection.prepareStatement(statement.toString());
@@ -164,7 +166,8 @@ public class UserDAO {
         dbStatement.setString(7, modified.getLogin());
         dbStatement.setString(8, modified.getPassword());
         dbStatement.setLong(9, modified.getVacationleft());
-        dbStatement.setLong(10, original.getId());
+        dbStatement.setFloat(10, modified.getOverallovertime());
+        dbStatement.setLong(11, original.getId());
 
         boolean result = dbStatement.executeUpdate() > 0;
         if(!result) {
@@ -173,6 +176,44 @@ public class UserDAO {
         return result;
     }
     
+    public synchronized boolean updateVacationLeft(User user, Long vacationleft) throws SQLException {
+        if(user == null) throw new NullPointerException("user");
+
+        StringBuilder statement = new StringBuilder();
+        statement.append("UPDATE user ");
+        statement.append("SET vacationleft = ? ");
+        statement.append("WHERE id = ?;");
+        
+        PreparedStatement dbStatement = connection.prepareStatement(statement.toString());
+        dbStatement.setLong(1, vacationleft);
+        dbStatement.setLong(2, user.getId());
+        
+        boolean result = dbStatement.executeUpdate() > 0;
+        if(!result) {
+            log.warn("Update (VacationLeft): not possible, as " + user.toString() + " does not exist");
+        }
+        return result;
+    }
+    
+    public synchronized boolean updateOverallOvertime(User user, Float overallovertime) throws SQLException {
+        if(user == null) throw new NullPointerException("user");
+
+        StringBuilder statement = new StringBuilder();
+        statement.append("UPDATE user ");
+        statement.append("SET overallovertime = ? ");
+        statement.append("WHERE id = ?;");
+        
+        PreparedStatement dbStatement = connection.prepareStatement(statement.toString());
+        dbStatement.setFloat(1, overallovertime);
+        dbStatement.setLong(2, user.getId());
+        
+        boolean result = dbStatement.executeUpdate() > 0;
+        if(!result) {
+            log.warn("Update (OverallOvertime): not possible, as " + user.toString() + " does not exist");
+        }
+        return result;
+    }
+
     public synchronized boolean delete(User user) throws SQLException {
         if(user == null) throw new NullPointerException("user");
 

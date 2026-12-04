@@ -186,6 +186,7 @@ public class Database {
             .append("Login                      TEXT NOT NULL,")
             .append("Password                   TEXT NOT NULL,")
             .append("VacationLeft               INTEGER NOT NULL,")
+            .append("OverallOvertime            FLOAT NOT NULL,")
             .append("PRIMARY KEY(Id AUTOINCREMENT)")
             .append(");")
             .toString();

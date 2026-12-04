@@ -25,7 +25,7 @@
               </items>
             </Menu>
             <SeparatorMenuItem mnemonicParsing="false" />
-            <MenuItem fx:id="startWithANewYear" mnemonicParsing="false" onAction="#startWithANewYear" text="%StartWithANewYear" />
+            <MenuItem fx:id="startWithANewYearMenuItem" mnemonicParsing="false" onAction="#startWithANewYear" text="%StartWithANewYear" />
             <SeparatorMenuItem mnemonicParsing="false" />
           <MenuItem fx:id="exitMenuItem" mnemonicParsing="false" onAction="#exitAction" text="Exit">
                <accelerator>

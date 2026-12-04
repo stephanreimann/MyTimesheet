@@ -22,13 +22,14 @@ public class User {
     private final StringProperty login = new SimpleStringProperty();
     private final StringProperty password = new SimpleStringProperty();
     private final LongProperty vacationleft = new SimpleLongProperty();
+    private final FloatProperty overallovertime = new SimpleFloatProperty();
  
     public User(Long id) {
         this.id.set(id);
     }
     
     public User(Long id, Role role, Address addresse, Contract contract, String firstname,
-            String lastname, String login, String password, Long vacationleft) {
+            String lastname, String login, String password, Long vacationleft, Float overallovertime) {
         this.id.set(id);
         this.role.set(role);
         this.address.set(addresse);
@@ -38,6 +39,7 @@ public class User {
         this.login.set(login);
         this.password.set(password);
         this.vacationleft.set(vacationleft);
+        this.overallovertime.set(overallovertime);        
     }
     
     public User(User user) {
@@ -50,6 +52,7 @@ public class User {
         this.login.set(user.getLogin());
         this.password.set(user.getPassword());
         this.vacationleft.set(user.getVacationleft());
+        this.overallovertime.set(user.getOverallovertime());        
     }
     
     // <editor-fold defaultstate="collapsed" desc="Id Property">
@@ -169,6 +172,19 @@ public class User {
         return vacationleft;
     }
     // </editor-fold>
+    // <editor-fold defaultstate="collapsed" desc="Overallovertime Property">
+    public Float getOverallovertime() {
+        return overallovertime.get();
+    }
+    
+    public void setOverallovertime(Float value) {
+        overallovertime.set(value);
+    }
+    
+    public FloatProperty getOverallovertimeProperty() {
+        return overallovertime;
+    }
+    // </editor-fold>
     
     @Override
     public int hashCode() {
@@ -182,6 +198,7 @@ public class User {
         hash = 53 * hash + Objects.hashCode(this.login);
         hash = 53 * hash + Objects.hashCode(this.password);
         hash = 53 * hash + Objects.hashCode(this.vacationleft);
+        hash = 53 * hash + Objects.hashCode(this.overallovertime);
         return hash;
     }
 
@@ -227,7 +244,10 @@ public class User {
         if (!this.password.getValue().equals(other.password.getValue())) {
             return false;
         }
-        return this.vacationleft.getValue().equals(other.vacationleft.getValue());
+        if (!this.vacationleft.getValue().equals(other.vacationleft.getValue())) {
+            return false;
+        }
+        return this.overallovertime.getValue().equals(other.overallovertime.getValue());
     }
   
     @Override

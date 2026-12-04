@@ -57,6 +57,7 @@ public class MainMenuBarViewControllerTest {
     private Menu importMenu;
     private MenuItem importReferencedataMenuItem;
     private MenuItem importWorkrecordsMenuItem;
+    private MenuItem startANewYearMenuItem;
     private MenuItem exitMenuItem;
     private Menu editMenu;
     private MenuItem undoMenuItem;
@@ -148,6 +149,7 @@ public class MainMenuBarViewControllerTest {
         importMenu = new Menu();
         importReferencedataMenuItem = new MenuItem();
         importWorkrecordsMenuItem = new MenuItem();
+        startANewYearMenuItem = new MenuItem();
         exitMenuItem = new MenuItem();
         editMenu = new Menu();
         undoMenuItem = new MenuItem();
@@ -174,6 +176,7 @@ public class MainMenuBarViewControllerTest {
         reflectionHelper.setField(controller, "importMenu", importMenu);
         reflectionHelper.setField(controller, "importReferencedataMenuItem", importReferencedataMenuItem);
         reflectionHelper.setField(controller, "importWorkrecordsMenuItem", importWorkrecordsMenuItem);
+        reflectionHelper.setField(controller, "startWithANewYearMenuItem", startANewYearMenuItem);
         reflectionHelper.setField(controller, "exitMenuItem", exitMenuItem);
         reflectionHelper.setField(controller, "editMenu", editMenu);
         reflectionHelper.setField(controller, "undoMenuItem", undoMenuItem);
@@ -244,6 +247,7 @@ public class MainMenuBarViewControllerTest {
 
         assertEquals("File", fileMenu.getText());
         assertEquals("Exit", exitMenuItem.getText());
+        assertEquals("StartWithANewYear", startANewYearMenuItem.getText());
         assertEquals("Export", exportMenu.getText());
         assertEquals("Referencedata", exportReferencedataMenuItem.getText());
         assertEquals("Workrecord", exportWorkrecordsMenuItem.getText());

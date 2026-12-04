@@ -49,6 +49,7 @@ public class StubFactory {
                     case "Undo" -> "Rückgängig";
                     case "Redo" -> "Wiederholen";
                     case "WorkItemToolTip" -> "Arbeitselement";
+                    case "WorkItemSearchToolTip" -> "Detailsuche";
                     case "WorkItemViewTitle" -> "Arbeitselement-Ansicht";
                     default -> key;
                 };

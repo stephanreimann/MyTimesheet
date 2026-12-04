@@ -426,7 +426,9 @@ public class UserInfoViewController implements Initializable, IViewController, I
 
         Sprint selectedSprint = sprintChoiceBox.getSelectionModel().getSelectedItem();
         String[] value = getFormatedSprintStartAndEndDate(selectedSprint);
-        sprintDurationLabel.setText(value[0] + " -> " + value[1]);
+        if(sprintDurationLabel != null) {
+            sprintDurationLabel.setText(value[0] + " -> " + value[1]);
+        }
         //trackingItemShortcutTableColumn.setText(rb.getString(trackingItemShortcutResourceKey));
         trackingItemShortcutTableColumn.setText("");
         trackingItemNameTableColumn.setText(rb.getString(trackingItemNameResourceKey));
