@@ -270,6 +270,8 @@ public class UserInfoViewController implements Initializable, IViewController, I
     private EventManager eventManager;
     private final TrackingItemDAO trackingItemDAO;
     private final WorkItemDAO workitemDAO;
+    private final UserDAO userDAO;
+    private User selectedUser;
 
     public UserInfoViewController(ControllerRepository controllerRepository, LanguageService languageService, Connection connection, UndoService undoService, PropertiesService propertiesService) throws SQLException {
         if(controllerRepository == null) throw new NullPointerException("controllerRepository");
@@ -286,7 +288,8 @@ public class UserInfoViewController implements Initializable, IViewController, I
         this.trackingItemDAO = new TrackingItemDAO(connection);
         this.workitemDAO = new WorkItemDAO(connection);
         this.workrecordDao = new WorkrecordDAO(connection);
-
+        this.userDAO = new UserDAO(connection);
+        
         this.holydayData = FXCollections.observableArrayList(this.holydayDao.selectAll());
         this.worklocationData = FXCollections.observableArrayList(this.worklocationDao.selectAll());
         this.sprintData = FXCollections.observableArrayList(this.sprintDao.selectAll());
@@ -320,7 +323,7 @@ public class UserInfoViewController implements Initializable, IViewController, I
         restoreLastSelectedUserInfoPane();
         userAccordion.expandedPaneProperty().addListener((observable, oldValue, newValue) -> saveLastSelectedUserInfoPane(newValue));
         
-        User selectedUser = workRecordViewController.getSelectedUser();
+        selectedUser = workRecordViewController.getSelectedUser();
         if(selectedUser != null) {
             refreshUserGeneralInfos(selectedUser);
             
@@ -635,6 +638,7 @@ public class UserInfoViewController implements Initializable, IViewController, I
                 overallOvertimeLabelValue.setTooltip(null);
                 overallOvertimeImageView.setVisible(false);
             }
+            udateUserOverallOvertimeData(overallOvertime);
         } else {
             workhoursLabelValue.setText("");
             maxWorkhoursLabelValue.setText("");
@@ -669,8 +673,10 @@ public class UserInfoViewController implements Initializable, IViewController, I
             if(today.isBefore(vacationReconciliationDate)) {
                 Long vacationLeftWithLastYear = vacationLeftLastYear + vacationLeftCurrentYear;
                 vacationLeftLabelValue.setText(vacationLeftWithLastYear.toString());
+                updateUserVacationleftData(vacationLeftWithLastYear);
             } else {
                 vacationLeftLabelValue.setText(vacationLeftCurrentYear.toString());            
+                updateUserVacationleftData(vacationLeftCurrentYear);
             }
         } else {
             vacationdaysLabelValue.setText("");
@@ -925,4 +931,14 @@ public class UserInfoViewController implements Initializable, IViewController, I
             return new SimpleStringProperty(val);
         };
     }    
+
+    private void updateUserVacationleftData(Long vacationLeftWithLastYear) throws SQLException {
+        userDAO.updateVacationLeft(selectedUser, vacationLeftWithLastYear);
+    }
+
+    private void udateUserOverallOvertimeData(Long overallOvertime) throws SQLException {
+        float overallOvertimeToFloat = overallOvertime;
+        userDAO.updateOverallOvertime(selectedUser, overallOvertimeToFloat);
+    }
+
 }
