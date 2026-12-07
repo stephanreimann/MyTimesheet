@@ -133,7 +133,7 @@ public class WorkItemViewControllerTest {
                 languageService, connection, undoService, propertiesService
         );
         ComboBox<User> dummyUserCombo = new ComboBox<>();
-        User dummyUser = new User(1L, null, null, null, "John", "Doe", "jdoe", "pwd", 25L, 12.34F);
+        User dummyUser = new User(1L, null, null, null, "John", "Doe", "jdoe", "pwd", 25L, "12.34");
         dummyUserCombo.getItems().add(dummyUser);
         dummyUserCombo.getSelectionModel().select(dummyUser);
         reflectionHelper.setField(workRecordViewControllerStub, "selectedUserComboBox", dummyUserCombo);

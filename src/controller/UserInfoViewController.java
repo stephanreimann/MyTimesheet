@@ -638,7 +638,7 @@ public class UserInfoViewController implements Initializable, IViewController, I
                 overallOvertimeLabelValue.setTooltip(null);
                 overallOvertimeImageView.setVisible(false);
             }
-            udateUserOverallOvertimeData(overallOvertime);
+            udateUserOverallOvertimeData(TimeConverter.hoursAndMinutesToString(overallOvertime));
         } else {
             workhoursLabelValue.setText("");
             maxWorkhoursLabelValue.setText("");
@@ -936,9 +936,8 @@ public class UserInfoViewController implements Initializable, IViewController, I
         userDAO.updateVacationLeft(selectedUser, vacationLeftWithLastYear);
     }
 
-    private void udateUserOverallOvertimeData(Long overallOvertime) throws SQLException {
-        float overallOvertimeToFloat = overallOvertime;
-        userDAO.updateOverallOvertime(selectedUser, overallOvertimeToFloat);
+    private void udateUserOverallOvertimeData(String overallOvertime) throws SQLException {
+        userDAO.updateOverallOvertime(selectedUser, overallOvertime);
     }
 
 }

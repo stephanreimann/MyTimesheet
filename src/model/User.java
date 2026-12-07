@@ -22,14 +22,14 @@ public class User {
     private final StringProperty login = new SimpleStringProperty();
     private final StringProperty password = new SimpleStringProperty();
     private final LongProperty vacationleft = new SimpleLongProperty();
-    private final FloatProperty overallovertime = new SimpleFloatProperty();
+    private final StringProperty overallovertime = new SimpleStringProperty();
  
     public User(Long id) {
         this.id.set(id);
     }
     
     public User(Long id, Role role, Address addresse, Contract contract, String firstname,
-            String lastname, String login, String password, Long vacationleft, Float overallovertime) {
+            String lastname, String login, String password, Long vacationleft, String overallovertime) {
         this.id.set(id);
         this.role.set(role);
         this.address.set(addresse);
@@ -173,15 +173,15 @@ public class User {
     }
     // </editor-fold>
     // <editor-fold defaultstate="collapsed" desc="Overallovertime Property">
-    public Float getOverallovertime() {
+    public String getOverallovertime() {
         return overallovertime.get();
     }
     
-    public void setOverallovertime(Float value) {
+    public void setOverallovertime(String value) {
         overallovertime.set(value);
     }
     
-    public FloatProperty getOverallovertimeProperty() {
+    public StringProperty getOverallovertimeProperty() {
         return overallovertime;
     }
     // </editor-fold>
@@ -219,7 +219,8 @@ public class User {
         }
         if(this.role.getValue() == null || 
            this.address.getValue() == null ||
-           this.contract.getValue() == null) {
+           this.contract.getValue() == null ||
+           this.overallovertime.getValue() == null) {
             return false;
         }
         

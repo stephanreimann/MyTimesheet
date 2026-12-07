@@ -88,8 +88,8 @@ public class UserDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user1 = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
-        User user2 = new User(2L, role, address, contract, "Gabi", "Golibrzuch", "gabi", "password", 30L, 12.34F);
+        User user1 = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
+        User user2 = new User(2L, role, address, contract, "Gabi", "Golibrzuch", "gabi", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user1);
@@ -131,8 +131,8 @@ public class UserDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
                
-        User user1 = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
-        User user2 = new User(2L, role, address, contract, "Gabi", "Golibrzuch", "gabi", "password", 30L, 12.34F);
+        User user1 = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
+        User user2 = new User(2L, role, address, contract, "Gabi", "Golibrzuch", "gabi", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user1);
@@ -152,7 +152,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
@@ -171,7 +171,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         RoleDAO roleDAO = new RoleDAO(connection);
         roleDAO.create(role);
@@ -209,7 +209,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         
@@ -227,7 +227,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
@@ -246,7 +246,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User modifiedUser = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User modifiedUser = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
 
@@ -264,7 +264,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User originalUser = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User originalUser = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
 
@@ -290,8 +290,8 @@ public class UserDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
                
-        User originalUser = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
-        User modifiedUser = new User(1L, role, address, contract, "Stephan", "Reimann", "Login", "password", 30L, 12.34F);
+        User originalUser = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
+        User modifiedUser = new User(1L, role, address, contract, "Stephan", "Reimann", "Login", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(originalUser);
@@ -320,8 +320,8 @@ public class UserDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
                
-        User originalUser = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
-        User modifiedUser = new User(1L, role, address, contract, "Stephan", "Reimann", "Login", "password", 30L, 12.34F);
+        User originalUser = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
+        User modifiedUser = new User(1L, role, address, contract, "Stephan", "Reimann", "Login", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         
@@ -348,8 +348,8 @@ public class UserDAOTest {
         contractDAO.create(contract);
                
         
-        User originalUser = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
-        User modifiedUser = new User(2L, role, address, contract, "Stephan", "Reimann", "Login", "password", 30L, 12.34F);
+        User originalUser = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
+        User modifiedUser = new User(2L, role, address, contract, "Stephan", "Reimann", "Login", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(originalUser);
@@ -380,7 +380,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
 
@@ -398,7 +398,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
@@ -419,7 +419,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
@@ -438,7 +438,7 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
 
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
@@ -469,7 +469,7 @@ public class UserDAOTest {
         UserDAO userDAO = new UserDAO(connection);
 
         //Act
-        boolean result = userDAO.updateOverallOvertime(null, Float.MAX_VALUE);
+        boolean result = userDAO.updateOverallOvertime(null, "");
 
         //Assert
         Assert.assertFalse(result);
@@ -482,8 +482,8 @@ public class UserDAOTest {
         Address addresse = new Address(1L, "Humboldtstrasse", 90L, "Etage",2L, "Rechts", "Nürenberg", "Bayern", 90495L, "Deutschland");
         Contract contract = new Contract(1L, "7 hours contract", 7L, 10L ,30L, "31.03", LocalTime.of(0, 15), LocalTime.of(9, 0), LocalTime.of(0, 30), LocalTime.of(12, 0), LocalTime.of(5, 0, 0), LocalTime.of(22, 0, 0));
         
-        Float oldOverallOvertime = 12.34F;
-        Float newOverallOvertime = 56.78F;
+        String oldOverallOvertime = "12.34";
+        String newOverallOvertime = "56.78";
         
         User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", 30L, oldOverallOvertime);
 
@@ -530,7 +530,7 @@ public class UserDAOTest {
         Long oldVacationLeft = 30L;
         Long newVacationLeft = 15L;
         
-        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", oldVacationLeft, Float.MIN_VALUE);
+        User user = new User(1L, role, addresse, contract, "Stephan", "Reimann", "stephan", "password", oldVacationLeft, "0:0");
 
         RoleDAO roleDAO = new RoleDAO(connection);
         roleDAO.create(role);

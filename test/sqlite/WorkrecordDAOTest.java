@@ -102,7 +102,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -157,8 +157,8 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user1 = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
-        User user2 = new User(2L, role, address, contract, "Gabi", "Golibrzuch", "gabi", "password", 30L, 12.34F);
+        User user1 = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
+        User user2 = new User(2L, role, address, contract, "Gabi", "Golibrzuch", "gabi", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user1);
         userDAO.create(user2);
@@ -212,7 +212,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -253,7 +253,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -302,7 +302,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -340,7 +340,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -379,7 +379,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -417,7 +417,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -455,7 +455,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -497,7 +497,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -536,7 +536,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -588,7 +588,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -626,7 +626,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -667,7 +667,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         
@@ -706,7 +706,7 @@ public class WorkrecordDAOTest {
         ContractDAO contractDAO = new ContractDAO(connection);
         contractDAO.create(contract);
         
-        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, 12.34F);
+        User user = new User(1L, role, address, contract, "Stephan", "Reimann", "stephan", "password", 30L, "12.34");
         UserDAO userDAO = new UserDAO(connection);
         userDAO.create(user);
         

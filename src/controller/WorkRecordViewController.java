@@ -341,7 +341,7 @@ public class WorkRecordViewController implements Initializable, IViewController,
         Role role = new Role(0L, "", "");
         Address addresse = new Address(0L, "", 0L, "", 0L, "", "", "", 0L, "");
         Contract contract = new Contract(0L, "", 0L, 0L , 0L, "", LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN, LocalTime.MIN);
-        User user = new User(0L, role, addresse, contract, "", "", "", "", 0L, 0.0F);
+        User user = new User(0L, role, addresse, contract, "", "", "", "", 0L, "0.0");
         Project project = new Project(0L, "", "", "", "", "", "");
         Worklocation worklocation = new Worklocation(0L, "", "");
 

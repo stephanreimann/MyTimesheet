@@ -115,7 +115,7 @@ public class UserDAO {
         user.setLogin(resultSet.getString("u_login"));
         user.setPassword(resultSet.getString("u_password"));
         user.setVacationleft(resultSet.getLong("u_vacationleft"));
-        user.setOverallovertime(resultSet.getFloat("u_overallovertime"));
+        user.setOverallovertime(resultSet.getString("u_overallovertime"));
         
         return user;
     }
@@ -137,7 +137,7 @@ public class UserDAO {
         dbStatement.setString(7, user.getLogin());
         dbStatement.setString(8, user.getPassword());
         dbStatement.setLong(9, user.getVacationleft());
-        dbStatement.setFloat(10, user.getOverallovertime());
+        dbStatement.setString(10, user.getOverallovertime());
 
         return (dbStatement.executeUpdate() > 0);
     }
@@ -166,7 +166,7 @@ public class UserDAO {
         dbStatement.setString(7, modified.getLogin());
         dbStatement.setString(8, modified.getPassword());
         dbStatement.setLong(9, modified.getVacationleft());
-        dbStatement.setFloat(10, modified.getOverallovertime());
+        dbStatement.setString(10, modified.getOverallovertime());
         dbStatement.setLong(11, original.getId());
 
         boolean result = dbStatement.executeUpdate() > 0;
@@ -195,7 +195,7 @@ public class UserDAO {
         return result;
     }
     
-    public synchronized boolean updateOverallOvertime(User user, Float overallovertime) throws SQLException {
+    public synchronized boolean updateOverallOvertime(User user, String overallovertime) throws SQLException {
         if(user == null) throw new NullPointerException("user");
 
         StringBuilder statement = new StringBuilder();
@@ -204,7 +204,7 @@ public class UserDAO {
         statement.append("WHERE id = ?;");
         
         PreparedStatement dbStatement = connection.prepareStatement(statement.toString());
-        dbStatement.setFloat(1, overallovertime);
+        dbStatement.setString(1, overallovertime);
         dbStatement.setLong(2, user.getId());
         
         boolean result = dbStatement.executeUpdate() > 0;
