@@ -360,6 +360,25 @@ public class WorkrecordDAO {
         return result;
     }
     
+    public boolean delete() throws SQLException {
+        boolean result;
+        StringBuilder statement = new StringBuilder();
+        statement.append("DELETE FROM workrecord;");
+        
+        try(PreparedStatement dbStatement = connection.prepareStatement(statement.toString())) {
+            Instant start = Instant.now();
+            result = dbStatement.executeUpdate() > 0;
+            Instant finish = Instant.now();
+            long timeElapsed = Duration.between(start, finish).toMillis();
+            log.debug(String.format("WorkrecordDAO.delete returns %b.", result));
+            log.debug("Elapsed time: " + timeElapsed + "ms");
+            if(!result) {
+                log.warn("Delete of records in workrecord failed.");
+            }
+        }
+        return result;
+    }
+    
     public Long getNextId() throws SQLException{
         StringBuilder statement = new StringBuilder();
         statement.append("SELECT seq ");

@@ -8,7 +8,12 @@ package controller;
 import adapter.Log4jAdapter;
 import java.io.IOException;
 import java.net.URL;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.sql.*;
+import java.time.LocalDate;
 import java.util.ResourceBundle;
 import javafx.application.Application;
 import javafx.event.ActionEvent;
@@ -18,6 +23,7 @@ import javafx.stage.*;
 import org.apache.logging.log4j.*;
 import service.*;
 import sqlite.Database;
+import sqlite.WorkrecordDAO;
 import utils.ControllerUtilities;
 import utils.DialogFactory;
 import utils.IEventListener;
@@ -246,10 +252,26 @@ public class MainMenuBarViewController implements Initializable, IViewController
     private void startWithANewYear(ActionEvent event) throws Exception {
         // May it can be implemented as Wizard implementation in JavaFX
         // https://gist.github.com/jewelsea/2850787
-        //1. Backup the actual sqlite db (proddb.sqlite -> path\newName.sqlite
-        //2. Calculate actual Vacation days and save value
-        //3. Calculate actual Overtime [hh:mm] and save value
-        //4. Löschen den Inhalt der Tabelle workrecords (DELETE FROM workrecords;)
+
+        Path sourcePath = Paths.get(propertiesService.getProperty("DatabaseStoragePath", "./sqlite/proddb.sqlite"));
+        int nextYear = LocalDate.now().getYear()+1;
+        Path parentDir = sourcePath.getParent();
+        String fileName = sourcePath.getFileName().toString();
+        String newFileName = fileName.replace(".sqlite", "_" + nextYear + ".sqlite");
+        Path destinationPath = (parentDir != null) ? parentDir.resolve(newFileName) : Paths.get(newFileName);
+        try {
+            Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
+            log.info("The database is copied to: " + destinationPath);
+        } catch (IOException ex) {
+            log.error("Copy failed: " + ex.getMessage());
+        }
+        WorkrecordDAO workrecordDAO = new WorkrecordDAO(connection);
+        boolean result = workrecordDAO.delete();
+        if(result) {
+            log.info("Records of workrecord table are deleted.");
+        } else {
+            log.info("Records of workrecord table are not deleted.");
+        }
     }
     
     @FXML

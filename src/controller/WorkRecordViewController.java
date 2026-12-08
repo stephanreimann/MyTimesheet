@@ -287,30 +287,52 @@ public class WorkRecordViewController implements Initializable, IViewController,
     
     public void selectWorkrecordOf(LocalDate localDate) {
         Platform.runLater(() -> {
-            Workrecord workrecordToUse;
-            Workrecord dummyWorkrecord = createDummyWorkRecord(localDate);
+            Workrecord workrecordToUse = null;
+
+            // 1. Try to find an existing record in the database for that user & date
             List<Workrecord> storedWorkrecords = new ArrayList<>();
             try {
-                User selectedUser = (User)selectedUserComboBox.getSelectionModel().getSelectedItem();
-                if(selectedUser != null) {
+                User selectedUser = (User) selectedUserComboBox.getSelectionModel().getSelectedItem();
+                if (selectedUser != null) {
                     storedWorkrecords = workrecordDao.selectAll(selectedUser, localDate);
                 }
             } catch (SQLException ex) {
-                log.fatal("Select workrecord of " + localDate + " failed");
+                log.fatal("Select workrecord of " + localDate + " failed", ex);
             }
-            
-            workrecordTableView.requestFocus();
-            if(storedWorkrecords.isEmpty()) {
-                workrecordToUse = dummyWorkrecord;
+
+            if (storedWorkrecords.isEmpty()) {
+                workrecordToUse = createDummyWorkRecord(localDate);
+                // Note: If you want the dummy record selectable, it also needs to be added 
+                // to the TableView's items list if not already there!
             } else {
                 workrecordToUse = storedWorkrecords.getFirst();
             }
-            workrecordTableView.getSelectionModel().select(workrecordToUse);
-            workrecordTableView.scrollTo(workrecordToUse);
+
+            workrecordTableView.requestFocus();
+
+            // 2. Search the TableView's actual items list for a matching record
+            // (matching by ID or date depending on what unique identifier Workrecord has)
+            Workrecord finalTarget = workrecordToUse;
+            Optional<Workrecord> matchInTable = workrecordTableView.getItems().stream()
+                    .filter(item -> item.getDate().equals(localDate)) // adjust to match your ID or date getter
+                    .findFirst();
+
+            if (matchInTable.isPresent()) {
+                workrecordTableView.getSelectionModel().select(matchInTable.get());
+                workrecordTableView.scrollTo(matchInTable.get());
+                workrecordToUse = matchInTable.get(); // ensure listener gets the exact instance from the table
+            } else {
+                // If it's not in the table items yet (e.g., dummy record or freshly fetched),
+                // you may need to add it to the table's items list first:
+                workrecordTableView.getItems().add(workrecordToUse);
+                workrecordTableView.getSelectionModel().select(workrecordToUse);
+                workrecordTableView.scrollTo(workrecordToUse);
+            }
+
             eventManager.notifyListenerOfEvent(selectedWorkRecordChangedEvent, workrecordToUse);
         });
     }
-        
+
     private void colorHolydays(LocalDate item, TableCell<Workrecord, LocalDate> tableCell) {
         for(Holyday holyday : holydayData) {
             if(holyday.getDate().equals(item)) {
