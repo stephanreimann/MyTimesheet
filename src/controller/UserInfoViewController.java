@@ -934,10 +934,12 @@ public class UserInfoViewController implements Initializable, IViewController, I
 
     private void updateUserVacationleftData(Long vacationLeftWithLastYear) throws SQLException {
         userDAO.updateVacationLeft(selectedUser, vacationLeftWithLastYear);
+        propertiesService.setProperty(vacationLeftResourceKey, vacationLeftWithLastYear.toString());
     }
 
     private void udateUserOverallOvertimeData(String overallOvertime) throws SQLException {
         userDAO.updateOverallOvertime(selectedUser, overallOvertime);
+        propertiesService.setProperty(overallOvertimeResourceKey, overallOvertime);
     }
 
 }
