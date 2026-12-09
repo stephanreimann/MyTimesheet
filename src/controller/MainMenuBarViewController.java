@@ -23,7 +23,6 @@ import javafx.stage.*;
 import org.apache.logging.log4j.*;
 import service.*;
 import sqlite.Database;
-import sqlite.WorkrecordDAO;
 import utils.ControllerUtilities;
 import utils.DialogFactory;
 import utils.IEventListener;
@@ -41,7 +40,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
     private final String importResourceKey = "Import";
     private final String importReferenceDataResourceKey = "Referencedata";
     private final String importWorkrecordsResourceKey = "Workrecord";
-    private final String startWithANewYearResourceKey = "StartWithANewYear";
+    private final String backupDatabaseResourceKey = "BackupDatabase";
     private final String exitResourceKey = "Exit";
     private final String editResourceKey = "Edit";
     private final String undoResourceKey = "Undo";
@@ -156,7 +155,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
     @FXML private Menu importMenu;
     @FXML private MenuItem importReferencedataMenuItem;
     @FXML private MenuItem importWorkrecordsMenuItem;
-    @FXML private MenuItem startWithANewYearMenuItem;
+    @FXML private MenuItem backupDatabase;
     @FXML private MenuItem exitMenuItem;
     @FXML private Menu editMenu;
     @FXML private MenuItem undoMenuItem;
@@ -249,7 +248,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
 
     @FXML
     @SuppressWarnings("unused")
-    private void startWithANewYear(ActionEvent event) throws Exception {
+    private void backupDatabaseAction(ActionEvent event) throws Exception {
         // May it can be implemented as Wizard implementation in JavaFX
         // https://gist.github.com/jewelsea/2850787
 
@@ -264,13 +263,6 @@ public class MainMenuBarViewController implements Initializable, IViewController
             log.info("The database is copied to: " + destinationPath);
         } catch (IOException ex) {
             log.error("Copy failed: " + ex.getMessage());
-        }
-        WorkrecordDAO workrecordDAO = new WorkrecordDAO(connection);
-        boolean result = workrecordDAO.delete();
-        if(result) {
-            log.info("Records of workrecord table are deleted.");
-        } else {
-            log.info("Records of workrecord table are not deleted.");
         }
     }
     
@@ -631,7 +623,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
         importMenu.setText(rb.getString(importResourceKey));
         importReferencedataMenuItem.setText(rb.getString(importReferenceDataResourceKey));
         importWorkrecordsMenuItem.setText(rb.getString(importWorkrecordsResourceKey));
-        startWithANewYearMenuItem.setText(rb.getString(startWithANewYearResourceKey));
+        backupDatabase.setText(rb.getString(backupDatabaseResourceKey));
                 
         editMenu.setText(rb.getString(editResourceKey));
         undoMenuItem.setText(rb.getString(undoResourceKey));
