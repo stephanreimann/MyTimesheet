@@ -256,7 +256,7 @@ public class MainMenuBarViewController implements Initializable, IViewController
         int nextYear = LocalDate.now().getYear()+1;
         Path parentDir = sourcePath.getParent();
         String fileName = sourcePath.getFileName().toString();
-        String newFileName = fileName.replace(".sqlite", "_" + nextYear + ".sqlite");
+        String newFileName = fileName.replace(".sqlite", "_BackUp_" + nextYear + ".sqlite");
         Path destinationPath = (parentDir != null) ? parentDir.resolve(newFileName) : Paths.get(newFileName);
         try {
             Files.copy(sourcePath, destinationPath, StandardCopyOption.REPLACE_EXISTING);
